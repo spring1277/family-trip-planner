@@ -1,0 +1,13 @@
+{
+  "name": "가족여행 플래너",
+  "short_name": "가족여행",
+  "description": "아이들 학사일정·공휴일 기반 가족여행 가능일 탐색 및 계획 도구",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f0f9fb",
+  "theme_color": "#0e7490",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
