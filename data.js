@@ -40,24 +40,32 @@ const SEED_HOLIDAYS = [
   // 2027 설날 등은 확정 발표 후 설정에서 추가
 ];
 
-// ── 학사일정 예시 (sample:true → 학교 공지로 교체 필요) ────
-// type: 'vacation'(방학·휴업일 = 등교 안 함) | 'exam'(시험기간) | 'dayoff'(재량휴업일)
+// ── 학사일정 ────────────────────────────────────────────────
+// type: 'vacation'(방학·휴업일 = 등교 안 함) | 'exam'(시험기간) | 'dayoff'(재량휴업일) | 'busy'(학원·일정)
+// 둘째(정화중)·셋째(대구경동초): NEIS 학사일정 실데이터 (조회일 2026-07-08).
+// 첫째(고1): 학교 미지정 — 예시(sample:true) 유지, 학교 정해지면 교체.
+// 정화중 2학기 시험은 NEIS 미등록이라 추정치(sample:true) — 학교 공지 후 수정.
 const SEED_EVENTS = [
-  // 첫째 (고1)
+  // 첫째 (고1) — 예시
   { id: 'e1',  childId: 'c1', type: 'exam',     name: '1학기 기말고사', start: '2026-07-06', end: '2026-07-10', sample: true },
   { id: 'e2',  childId: 'c1', type: 'vacation', name: '여름방학',       start: '2026-07-17', end: '2026-08-16', sample: true },
   { id: 'e3',  childId: 'c1', type: 'exam',     name: '2학기 중간고사', start: '2026-10-12', end: '2026-10-16', sample: true },
   { id: 'e4',  childId: 'c1', type: 'exam',     name: '2학기 기말고사', start: '2026-12-14', end: '2026-12-18', sample: true },
   { id: 'e5',  childId: 'c1', type: 'vacation', name: '겨울방학',       start: '2026-12-24', end: '2027-01-28', sample: true },
-  // 둘째 (중2)
-  { id: 'e6',  childId: 'c2', type: 'exam',     name: '1학기 기말고사', start: '2026-06-29', end: '2026-07-03', sample: true },
-  { id: 'e7',  childId: 'c2', type: 'vacation', name: '여름방학',       start: '2026-07-20', end: '2026-08-18', sample: true },
-  { id: 'e8',  childId: 'c2', type: 'exam',     name: '2학기 중간고사', start: '2026-10-06', end: '2026-10-08', sample: true },
-  { id: 'e9',  childId: 'c2', type: 'exam',     name: '2학기 기말고사', start: '2026-12-10', end: '2026-12-15', sample: true },
-  { id: 'e10', childId: 'c2', type: 'vacation', name: '겨울방학',       start: '2026-12-28', end: '2027-01-29', sample: true },
-  // 셋째 (초5 — 지필시험 없음 가정)
-  { id: 'e11', childId: 'c3', type: 'vacation', name: '여름방학',       start: '2026-07-24', end: '2026-08-24', sample: true },
-  { id: 'e12', childId: 'c3', type: 'vacation', name: '겨울방학',       start: '2026-12-30', end: '2027-02-01', sample: true },
+  // 둘째 (중2, 정화중) — NEIS 실데이터
+  { id: 'e5b', childId: 'c2', type: 'dayoff',   name: '재량휴업일',     start: '2026-05-04', end: '2026-05-04' },
+  { id: 'e6',  childId: 'c2', type: 'exam',     name: '1학기 기말시험', start: '2026-07-01', end: '2026-07-03' },
+  { id: 'e7',  childId: 'c2', type: 'vacation', name: '여름방학',       start: '2026-07-21', end: '2026-08-12' },
+  { id: 'e8',  childId: 'c2', type: 'dayoff',   name: '재량휴업일',     start: '2026-10-08', end: '2026-10-08' },
+  { id: 'e9',  childId: 'c2', type: 'dayoff',   name: '재량휴업일',     start: '2026-11-19', end: '2026-11-19' },
+  { id: 'e10', childId: 'c2', type: 'exam',     name: '2학기 중간시험(추정)', start: '2026-10-14', end: '2026-10-16', sample: true },
+  { id: 'e11', childId: 'c2', type: 'exam',     name: '2학기 기말시험(추정)', start: '2026-12-16', end: '2026-12-18', sample: true },
+  { id: 'e12', childId: 'c2', type: 'vacation', name: '겨울방학',       start: '2026-12-31', end: '2027-02-28' },
+  // 셋째 (초5, 대구경동초) — NEIS 실데이터 (지필시험 없음)
+  { id: 'e13', childId: 'c3', type: 'dayoff',   name: '재량휴업일',     start: '2026-05-04', end: '2026-05-04' },
+  { id: 'e14', childId: 'c3', type: 'vacation', name: '여름방학',       start: '2026-07-28', end: '2026-08-31' },
+  { id: 'e15', childId: 'c3', type: 'vacation', name: '겨울방학',       start: '2026-12-28', end: '2027-01-25' },
+  { id: 'e16', childId: 'c3', type: 'vacation', name: '봄방학',         start: '2027-02-15', end: '2027-02-26' },
 ];
 
 // ── 여행 체크리스트 기본 템플릿 ─────────────────────────────
