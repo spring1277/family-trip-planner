@@ -1,5 +1,5 @@
 // 가족여행 플래너 서비스워커 — 오프라인 지원
-const CACHE = 'ftp-v3';
+const CACHE = 'ftp-v4';
 const ASSETS = ['.', 'index.html', 'style.css', 'app.js', 'data.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
@@ -13,11 +13,11 @@ self.addEventListener('activate', e => {
   );
 });
 
-// 네트워크 우선, 실패 시 캐시 (항상 최신 파일 로드)
+// 네트워크 우선 + HTTP 캐시 우회 (항상 최신 파일), 오프라인이면 캐시
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, { cache: 'no-store' }).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;

@@ -5,7 +5,8 @@
 const GRADE_NAMES = ['', '초1', '초2', '초3', '초4', '초5', '초6', '중1', '중2', '중3', '고1', '고2', '고3'];
 
 const SEED_CHILDREN = [
-  { id: 'c1', name: '첫째', gradeIdx: 10, color: '#e11d48', fieldTripDays: 5 },  // 고1
+  // excluded: 여행일 계산에서 제외 (설정에서 토글 가능). 첫째는 학사일정 미관리 방침 (2026-07-08).
+  { id: 'c1', name: '첫째', gradeIdx: 10, color: '#e11d48', fieldTripDays: 5, excluded: true }, // 고1
   { id: 'c2', name: '둘째', gradeIdx: 8,  color: '#7c3aed', fieldTripDays: 5 },  // 중2
   { id: 'c3', name: '셋째', gradeIdx: 5,  color: '#059669', fieldTripDays: 10 }, // 초5
 ];
@@ -46,12 +47,7 @@ const SEED_HOLIDAYS = [
 // 첫째(고1): 학교 미지정 — 예시(sample:true) 유지, 학교 정해지면 교체.
 // 정화중 2학기 시험은 NEIS 미등록이라 추정치(sample:true) — 학교 공지 후 수정.
 const SEED_EVENTS = [
-  // 첫째 (고1) — 예시
-  { id: 'e1',  childId: 'c1', type: 'exam',     name: '1학기 기말고사', start: '2026-07-06', end: '2026-07-10', sample: true },
-  { id: 'e2',  childId: 'c1', type: 'vacation', name: '여름방학',       start: '2026-07-17', end: '2026-08-16', sample: true },
-  { id: 'e3',  childId: 'c1', type: 'exam',     name: '2학기 중간고사', start: '2026-10-12', end: '2026-10-16', sample: true },
-  { id: 'e4',  childId: 'c1', type: 'exam',     name: '2학기 기말고사', start: '2026-12-14', end: '2026-12-18', sample: true },
-  { id: 'e5',  childId: 'c1', type: 'vacation', name: '겨울방학',       start: '2026-12-24', end: '2027-01-28', sample: true },
+  // 첫째 (고1) — 계산 제외 상태라 일정 없음. 학교 확정 후 excluded 해제 + 일정 입력.
   // 둘째 (중2, 정화중) — NEIS 실데이터
   { id: 'e5b', childId: 'c2', type: 'dayoff',   name: '재량휴업일',     start: '2026-05-04', end: '2026-05-04' },
   { id: 'e6',  childId: 'c2', type: 'exam',     name: '1학기 기말시험', start: '2026-07-01', end: '2026-07-03' },

@@ -95,7 +95,7 @@ function findWindows() {
     const date = addDays(start, i);
     const statuses = {};
     let blocked = false, allFree = true;
-    for (const c of state.children) {
+    for (const c of activeChildren()) {
       const st = childStatus(c.id, date, hmap);
       statuses[c.id] = st;
       if (st === 'exam' || st === 'buffer' || st === 'busy') blocked = true;
@@ -126,7 +126,7 @@ function findWindows() {
   if (state.settings.useFieldTrip) {
     const idxOf = new Map(days.map((d, i) => [d.date, i]));
     for (const w of result) {
-      const cost = {}; state.children.forEach(c => cost[c.id] = 0);
+      const cost = {}; activeChildren().forEach(c => cost[c.id] = 0);
       let s = idxOf.get(w.start), e = idxOf.get(w.end);
       // 양방향 그리디 확장: 하루씩, 초과하는 아이가 생기면 중단
       let extended = true;
@@ -139,7 +139,7 @@ function findWindows() {
           if (d.blocked) continue;
           const trial = { ...cost };
           let ok = true;
-          for (const c of state.children) {
+          for (const c of activeChildren()) {
             if (d.statuses[c.id] === 'school') trial[c.id]++;
             if (trial[c.id] > (c.fieldTripDays || 0)) ok = false;
           }
@@ -177,6 +177,8 @@ function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;'
 
 function childName(id) { const c = state.children.find(c => c.id === id); return c ? c.name : '?'; }
 function gradeLabel(c) { return GRADE_NAMES[c.gradeIdx] || ''; }
+// 여행일 계산에 포함되는 아이들 (excluded 토글은 설정 탭)
+function activeChildren() { return state.children.filter(c => !c.excluded); }
 
 function hasSample() { return state.events.some(e => e.sample); }
 
@@ -210,6 +212,9 @@ function renderWindows() {
       <label class="chk"><input type="checkbox" ${ft ? 'checked' : ''}
         onchange="setSetting('useFieldTrip', this.checked)"> 교외체험학습 활용</label>
     </div>`;
+  if (!activeChildren().length) {
+    return html + `<div class="card empty">여행일 계산에 포함된 아이가 없습니다. 설정 탭에서 「여행일 계산 포함」을 켜 주세요.</div>`;
+  }
   if (!windows.length) {
     return html + `<div class="card empty">조건에 맞는 여행 가능 기간이 없습니다. 최소 일수를 줄이거나 학사일정을 확인하세요.</div>`;
   }
@@ -217,7 +222,7 @@ function renderWindows() {
     const ext = ft && w.extLen > w.len;
     const ftInfo = ext
       ? `<div class="ftinfo">🏫 체험학습 사용 시 <b>${fmtK(w.extStart)} ~ ${fmtK(w.extEnd)} (${w.extLen}일)</b>까지 확장<br>` +
-        state.children.map(c => `${esc(c.name)} ${w.fieldTrip[c.id] || 0}일`).join(' · ') + `</div>`
+        activeChildren().map(c => `${esc(c.name)} ${w.fieldTrip[c.id] || 0}일`).join(' · ') + `</div>`
       : '';
     const startForTrip = ext ? w.extStart : w.start;
     const endForTrip = ext ? w.extEnd : w.end;
@@ -264,7 +269,7 @@ function renderCalendar() {
   for (let d = 1; d <= daysInMonth; d++) {
     const date = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     const hol = hmap.get(date);
-    const dots = state.children.map(c => {
+    const dots = activeChildren().map(c => {
       const st = childStatus(c.id, date, hmap);
       return `<span class="dot ${st}" style="--c:${c.color}" title="${esc(c.name)}: ${stLabel(st)}"></span>`;
     }).join('');
@@ -274,7 +279,7 @@ function renderCalendar() {
       ${hol ? `<div class="hol">${esc(hol)}</div>` : ''}
       <div class="dots">${dots}</div></div>`;
   }
-  const legend = state.children.map(c =>
+  const legend = activeChildren().map(c =>
     `<span class="lg"><span class="dot free" style="--c:${c.color}"></span>${esc(c.name)}(${gradeLabel(c)})</span>`).join('') +
     `<span class="lg"><span class="dot free" style="--c:#888"></span>휴일·방학</span>
      <span class="lg"><span class="dot school" style="--c:#888"></span>등교일</span>
@@ -430,6 +435,8 @@ function renderSettings() {
       </select>
       <label class="ftlabel">체험학습 <input type="number" min="0" max="60" value="${c.fieldTripDays || 0}"
         onchange="upChild('${c.id}','fieldTripDays',+this.value)">일</label>
+      <label class="ftlabel"><input type="checkbox" ${c.excluded ? '' : 'checked'}
+        onchange="upChild('${c.id}','excluded',!this.checked)"> 여행일 계산 포함</label>
     </div>`).join('');
 
   const evRows = state.events
