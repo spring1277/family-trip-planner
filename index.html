@@ -5,14 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>가족여행 플래너</title>
   <meta name="description" content="아이들 학사일정·공휴일을 고려해 가족여행 가능일을 찾고 계획하는 도구">
-  <meta name="theme-color" content="#0e7490">
+  <meta name="theme-color" content="#f2664d">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>✈️ 가족여행 플래너</h1>
+    <svg class="flightpath" viewBox="0 0 190 84" aria-hidden="true">
+      <path d="M8 72 Q 60 70 96 46 T 172 18" fill="none" stroke="rgba(255,255,255,.65)"
+        stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+      <g class="plane">
+        <path d="M158 12 L178 20 L160 26 L158 34 L153 25 L140 22 Z"
+          fill="#fff" opacity=".95" transform="rotate(-8 159 22)"/>
+      </g>
+    </svg>
+    <h1>가족여행 플래너</h1>
     <p>아이들 학사일정 + 공휴일로 여행 가능일을 자동으로 찾아드립니다</p>
   </header>
   <nav class="tabs">

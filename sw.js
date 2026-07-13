@@ -1,5 +1,5 @@
 // 가족여행 플래너 서비스워커 — 오프라인 지원
-const CACHE = 'ftp-v4';
+const CACHE = 'ftp-v5';
 const ASSETS = ['.', 'index.html', 'style.css', 'app.js', 'data.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
